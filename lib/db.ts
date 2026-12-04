@@ -2,8 +2,8 @@ import { Pool } from 'pg';
 const globalForPg = globalThis as unknown as { outdoorsPool?: Pool };
 export const pool = new Pool({
   host: process.env.SUPABASE_URL,
-  port: process.env.SUPABASE_PORT,
-  user: "process.env.SUPABASE_USER",
+  port: 5432,
+  user: process.env.SUPABASE_USER,
   password: process.env.SUPABASE_PASSWORD,
   database: process.env.SUPABASE_DATABASE,
 });
