@@ -1,7 +1,7 @@
 import pg from 'pg';
 import {readFile} from 'node:fs/promises';
-if (!process.env.DATABASE_URL) { console.error('DATABASE_URL missing from .env.local'); process.exit(1); }
-const pool = new pg.Pool({connectionString:process.env.DATABASE_URL});
+if (!process.env.SUPABASE_URL) { console.error('SUPABASE_URL missing from .env.local'); process.exit(1); }
+const pool = new pg.Pool({connectionString:process.env.SUPABASE_URL});
 try {
  const sql=await readFile(new URL('./migrations/001_organisation_mapping_fields.sql', import.meta.url),'utf8');
  await pool.query(sql);
